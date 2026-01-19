@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expert Impression 3D en Vendée - Chantonnay</title>
+    <meta name="description" content="{{ main_city.texte_seo|striptags|slice(0, 160) }}">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        tech: { 50: '#F8FAFC', 100: '#F1F5F9', 200: '#E2E8F0', 600: '#2563EB', 950: '#020617' },
+                        slate: { 850: '#1e293b' } // Ajout pour les dégradés sombres
+                    },
+                    fontFamily: { 
+                        serif: ['"Playfair Display"', 'serif'], 
+                        sans: ['"Lato"', 'sans-serif'] 
+                    },
+                    animation: {
+                        'marquee': 'marquee 25s linear infinite',
+                        'marquee-reverse': 'marquee-reverse 25s linear infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        },
+                        'marquee-reverse': {
+                            '0%': { transform: 'translateX(-50%)' },
+                            '100%': { transform: 'translateX(0%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+        <style>
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .quiz-step.hidden { display: none; }
+        .quiz-step.active { display: block; animation: fadeIn 0.5s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+    </style>
+</head>
+<body class="bg-white font-sans text-slate-900 overflow-x-hidden min-w-[100vw] ">
+
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/95 shadow-sm h-20 [backface-visibility:hidden] [-webkit-backface-visibility:hidden] [transform:translateZ(0)]">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <span class="font-serif text-2xl font-bold">VENDÉE<span class="text-tech-600">3D</span></span>
+            
+            <div class="hidden lg:flex gap-8 items-center text-sm font-medium tracking-wide">
+                <a href="#prestations" class="hover:text-tech-600 transition-colors">Prestations</a>
+                <a href="#quiz" class="hover:text-tech-600 transition-colors">Diagnostic</a>
+                <a href="#apropos" class="hover:text-tech-600 transition-colors">L'Atelier</a>
+                <a href="#villes" class="hover:text-tech-600 transition-colors">Nos Villes</a>
+                <a href="tel:0251408754" class="px-6 py-2.5 bg-tech-950 text-white rounded-full hover:bg-tech-600 transition-all duration-300 shadow-md">
+                    Prendre RDV
+                </a>
+            </div>
+
+            <button id="burger-btn" class="lg:hidden flex flex-col justify-center items-center w-10 h-10 gap-1.5 group">
+                <span class="block w-6 h-0.5 bg-slate-900 transition-all duration-300 origin-center group-[.open]:rotate-45 group-[.open]:translate-y-2"></span>
+                <span class="block w-6 h-0.5 bg-slate-900 transition-all duration-300 group-[.open]:opacity-0"></span>
+                <span class="block w-6 h-0.5 bg-slate-900 transition-all duration-300 origin-center group-[.open]:-rotate-45 group-[.open]:-translate-y-2"></span>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="lg:hidden hidden flex-col bg-white border-t border-slate-200 shadow-lg">
+            <a href="#prestations" class="px-6 py-4 text-sm font-medium tracking-wide hover:bg-tech-50 hover:text-tech-600 transition-colors border-b border-slate-100">Prestations</a>
+            <a href="#quiz" class="px-6 py-4 text-sm font-medium tracking-wide hover:bg-tech-50 hover:text-tech-600 transition-colors border-b border-slate-100">Diagnostic</a>
+            <a href="#apropos" class="px-6 py-4 text-sm font-medium tracking-wide hover:bg-tech-50 hover:text-tech-600 transition-colors border-b border-slate-100">L'Atelier</a>
+            <a href="#villes" class="px-6 py-4 text-sm font-medium tracking-wide hover:bg-tech-50 hover:text-tech-600 transition-colors border-b border-slate-100">Nos Villes</a>
+            <div class="p-4">
+                <a href="tel:0251408754" class="block text-center px-6 py-3 bg-tech-950 text-white rounded-full font-medium hover:bg-tech-600 transition-all duration-300 shadow-md">
+                    Prendre RDV
+                </a>
+            </div>
+        </div>
+    </nav>
+
+
+    <header class="pt-48 pb-32 bg-tech-950 text-white px-6 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#2563EB 1px, transparent 1px); background-size: 40px 40px;"></div>
+        
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <span class="text-tech-600 font-bold tracking-[0.3em] uppercase text-sm mb-6 block">Conception & Fabrication Additive</span>
+            <h1 class="text-5xl md:text-7xl font-serif mb-8 leading-tight">Impression 3D & Prototypage <span class="text-tech-600 italic">Haute Précision</span></h1>
+            <p class="text-xl text-slate-300 mb-10 leading-relaxed">{{ main_city.texte_intro }}</p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#quiz" class="px-10 py-4 bg-tech-600 text-white rounded-full font-bold hover:bg-white hover:text-tech-950 transition-all shadow-xl shadow-tech-600/20">Configurer un projet</a>
+                <a href="#prestations" class="px-10 py-4 border border-slate-600 text-white rounded-full font-bold hover:bg-white/10 transition-all">Nos Services</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="apropos" class="py-32 bg-tech-50 relative overflow-hidden reveal">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+            <div class="relative">
+                 <div class="absolute -top-8 -left-8 w-32 h-32 bg-tech-600/20 rounded-full blur-2xl"></div>
+                 <h2 class="text-4xl md:text-5xl font-serif text-slate-900 leading-tight relative z-10">
+                    {{ main_city.titre_section }}
+                 </h2>
+                 <div class="w-16 h-1 bg-tech-600 mt-6 relative z-10"></div>
+            </div>
+            <div class="prose prose-lg text-slate-600">
+                <p class="leading-relaxed">
+                    {{ main_city.contenu_section }}
+                </p>
+                <div class="mt-8 p-6 bg-white rounded-xl border border-tech-200 shadow-sm">
+                    <h4 class="font-bold text-slate-900 mb-2">Technologie Industrielle</h4>
+                    <p class="text-sm">Équipés des dernières imprimantes FDM et SLA, nous garantissons une tolérance dimensionnelle précise et des matériaux résistants (PLA, ABS, PETG, Résine).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 bg-white reveal">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+            <div class="relative order-2 md:order-1">
+                <div class="aspect-[4/5] rounded-[2rem] overflow-hidden shadow-2xl relative z-10">
+                    <img src="https://images.unsplash.com/photo-1581090464777-f3220bbe1b8b?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Machine impression 3D" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                </div>
+                <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-tech-100 rounded-full -z-0"></div>
+                <div class="absolute top-10 -left-10 w-24 h-24 border-2 border-tech-600 rounded-full -z-0"></div>
+            </div>
+            
+            <div class="order-1 md:order-2 space-y-6">
+                <span class="text-tech-600 font-bold tracking-widest uppercase text-sm">Ingénierie & Matériaux</span>
+                <h2 class="text-4xl md:text-5xl font-serif text-slate-900 leading-tight">Des polymères haute performance</h2>
+                <div class="w-16 h-1 bg-tech-600 rounded-full"></div>
+                <p class="text-slate-600 text-lg leading-relaxed">
+                    Nous ne faisons aucun compromis sur la solidité de vos pièces. Que ce soit pour du prototypage rapide ou de la pièce fonctionnelle, nous sélectionnons les meilleurs filaments et résines du marché.
+                </p>
+                <p class="text-slate-600 text-lg leading-relaxed">
+                    Chaque impression subit un contrôle qualité rigoureux (mesure, résistance) pour s'assurer qu'elle répond parfaitement à votre cahier des charges.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-tech-950 flex flex-col items-center justify-center py-24 relative overflow-hidden reveal">
+        <div class="absolute inset-0 bg-gradient-to-b from-tech-950/50 to-tech-950/10 z-[1]"></div>
+        
+        <div class="relative z-10 text-center px-6 mb-12 max-w-4xl mx-auto">
+            <span class="text-tech-600 font-bold tracking-widest uppercase text-sm mb-4 block">Workflow</span>
+            <h2 class="text-3xl md:text-4xl font-serif text-white mb-4">De la CAO à l'objet physique</h2>
+            <div class="w-16 h-1 bg-tech-600 mx-auto rounded-full mb-6"></div>
+            <p class="text-base text-slate-300 leading-relaxed max-w-2xl mx-auto">
+                Notre processus optimisé nous permet de livrer vos pièces en un temps record. Modélisation, Slicing, Impression, Post-traitement.
+            </p>
+        </div>
+
+        <div class="w-full flex items-center justify-center px-4 relative z-[2]">
+            <div class="bg-white p-3 md:p-4 rounded-[2rem] shadow-2xl max-w-4xl mx-auto transform hover:scale-[1.01] transition-transform duration-500">
+                <img src="{{ assets_path }}images/process-3d.png" alt="Processus impression 3D" class="w-full h-auto max-h-[500px] object-contain rounded-2xl border border-slate-100">
+            </div>
+        </div>
+    </section>
+
+    <section id="prestations" class="py-32 px-6 max-w-7xl mx-auto reveal">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-serif text-slate-900 mb-4">Nos Solutions 3D</h2>
+            <div class="w-24 h-1 bg-tech-600 mx-auto rounded-full"></div>
+            <p class="mt-6 text-slate-500 max-w-2xl mx-auto">Du particulier à l'industriel, nous adaptons nos technologies à votre besoin.</p>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="group bg-white rounded-[2rem] overflow-hidden border border-tech-200 hover:shadow-xl transition-all duration-500 hover:-translate-y-2">
+                <div class="h-64 bg-slate-200 relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1615858603681-3444053d2f93?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Prototypage" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                </div>
+                <div class="p-8 relative">
+                    <h3 class="text-2xl font-serif mb-3">Prototypage Rapide</h3>
+                    <p class="text-slate-500 mb-6">Validez vos designs rapidement avec des itérations peu coûteuses.</p>
+                    <span class="text-tech-600 font-bold">Dès 29€</span>
+                </div>
+            </div>
+            <div class="group bg-white rounded-[2rem] overflow-hidden border border-tech-200 hover:shadow-xl transition-all duration-500 hover:-translate-y-2">
+                <div class="h-64 bg-slate-200 relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1597423244039-654e1f74911d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Petite Série" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                </div>
+                <div class="p-8 relative">
+                    <h3 class="text-2xl font-serif mb-3">Petite Série</h3>
+                    <p class="text-slate-500 mb-6">Production de 10 à 500 pièces sans coût de moule.</p>
+                    <span class="text-tech-600 font-bold">Sur Devis</span>
+                </div>
+            </div>
+            <div class="group bg-white rounded-[2rem] overflow-hidden border border-tech-200 hover:shadow-xl transition-all duration-500 hover:-translate-y-2">
+                <div class="h-64 bg-slate-200 relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1517992700310-749320e4c633?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Modélisation" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                </div>
+                <div class="p-8 relative">
+                    <h3 class="text-2xl font-serif mb-3">Modélisation CAD</h3>
+                    <p class="text-slate-500 mb-6">Nous créons les fichiers 3D (STL/STEP) à partir de vos plans.</p>
+                    <span class="text-tech-600 font-bold">Dès 50€/h</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-12">
+            <a href="#contact" class="inline-block px-8 py-3 bg-tech-950 text-white rounded-full hover:bg-tech-600 transition-colors shadow-lg">Demander un tarif complet</a>
+        </div>
+    </section>
+
+    <section class="py-32 bg-tech-950 text-white relative overflow-hidden reveal">
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-slate-900 skew-x-12 transform origin-top-right opacity-50"></div>
+        
+        <div class="relative z-10 mb-12 text-center px-6">
+            <h2 class="text-3xl md:text-4xl font-serif mb-4">Ils impriment avec nous</h2>
+            <div class="w-16 h-1 bg-tech-600 mx-auto rounded-full"></div>
+            <p class="text-slate-400 mt-6 md:w-1/2 mx-auto">Entreprises et makers de Vendée nous font confiance.</p>
+        </div>
+
+        <div class="flex animate-marquee-reverse whitespace-nowrap gap-6 hover:[animation-play-state:paused] mb-6">
+            {% for i in 0..1 %}
+                {% for city_review in cities %}
+                    {% if city_review.avis_texte %}
+                    <div class="w-80 md:w-96 bg-slate-800/80 backdrop-blur-sm rounded-xl p-6 flex-shrink-0 whitespace-normal flex flex-col justify-between border border-slate-700 hover:border-tech-600 transition-colors duration-300">
+                        <div>
+                             <div class="flex gap-1 text-tech-600 text-xs mb-3">
+                                {% for star in 1..5 %}<svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>{% endfor %}
+                             </div>
+                            <p class="text-slate-300 text-sm italic line-clamp-3">"{{ city_review.avis_texte }}"</p>
+                        </div>
+                        <div class="mt-4 border-t border-slate-700 pt-3">
+                            <span class="block text-white font-bold text-sm uppercase tracking-wide">{{ city_review.avis_nom }}</span>
+                            <span class="block text-slate-500 text-xs">Projet à {{ city_review.ville }}</span>
+                        </div>
+                    </div>
+                    {% endif %}
+                {% endfor %}
+            {% endfor %}
+        </div>
+    </section>
+
+    <section id="quiz" class="py-32 bg-tech-950 text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#2563EB 1px, transparent 1px); background-size: 30px 30px;"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 relative z-10 text-center reveal">
+            <span class="text-tech-600 text-sm font-bold tracking-[0.2em] uppercase mb-4 block">Configurateur Rapide</span>
+            <h2 class="text-4xl md:text-5xl font-serif mb-8 max-w-4xl mx-auto">Lancez votre projet 3D</h2>
+            
+            <div class="bg-white text-slate-900 rounded-[3rem] overflow-hidden shadow-2xl max-w-6xl mx-auto grid lg:grid-cols-5 h-[600px] text-left relative">
+                
+                <div class="lg:col-span-2 bg-tech-50 p-8 md:p-12 flex flex-col justify-between border-r border-tech-200">
+                    <div>
+                        <h3 class="text-2xl font-serif text-slate-900 mb-6 leading-tight">Analyse technique gratuite</h3>
+                        <p class="text-slate-600 mb-8 leading-relaxed text-sm">
+                            Vous avez une idée ou un fichier ? Répondez à ces 3 questions pour orienter votre choix de technologie (FDM vs Résine) et obtenir une estimation.
+                        </p>
+                        <div class="space-y-4">
+                             <div class="flex justify-between items-center py-3 border-b border-tech-200">
+                                <span class="text-xs uppercase tracking-wider text-slate-500 font-bold">Format</span>
+                                <span class="text-slate-900 font-serif">STL / STEP</span>
+                            </div>
+                            <div class="flex justify-between items-center py-3 border-b border-tech-200">
+                                <span class="text-xs uppercase tracking-wider text-slate-500 font-bold">Devis</span>
+                                <span class="text-slate-900 font-serif">Sous 24h</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-3 p-8 md:p-12 relative bg-white flex flex-col">
+                    
+                    <div class="mb-12">
+                        <div class="flex justify-between items-end mb-2">
+                            <span class="text-xs font-bold uppercase tracking-widest text-tech-600" id="progressText">Étape 1/3</span>
+                            <span class="text-xs text-slate-400" id="percentText">0%</span>
+                        </div>
+                        <div class="w-full bg-tech-100 h-1 rounded-full overflow-hidden">
+                            <div class="h-full bg-tech-600 transition-all duration-500 ease-out w-[10%]" id="progressBar"></div>
+                        </div>
+                    </div>
+
+                    <div id="quizContent" class="flex-grow flex flex-col justify-center">
+                        
+                        <div class="quiz-step active" data-step="1">
+                            <h3 class="text-2xl font-serif mb-8 text-center text-slate-900">Quel est votre type de projet ?</h3>
+                            <div class="grid gap-4">
+                                <button class="p-6 rounded-2xl border-2 border-tech-100 hover:border-tech-600 hover:bg-tech-50 transition-all text-left flex items-center gap-4" onclick="nextStep(1)">
+                                    <div class="font-bold text-lg">Pièce Technique / Mécanique</div>
+                                </button>
+                                <button class="p-6 rounded-2xl border-2 border-tech-100 hover:border-tech-600 hover:bg-tech-50 transition-all text-left flex items-center gap-4" onclick="nextStep(1)">
+                                    <div class="font-bold text-lg">Figurine / Décoration</div>
+                                </button>
+                                <button class="p-6 rounded-2xl border-2 border-tech-100 hover:border-tech-600 hover:bg-tech-50 transition-all text-left flex items-center gap-4" onclick="nextStep(1)">
+                                    <div class="font-bold text-lg">Prototype Visuel</div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="quiz-step hidden" data-step="2">
+                            <h3 class="text-2xl font-serif mb-8 text-center text-slate-900">Avez-vous le fichier 3D ?</h3>
+                            <div class="grid grid-cols-2 gap-4">
+                                <button class="p-8 rounded-2xl border-2 border-tech-100 hover:border-tech-600 hover:bg-tech-50 transition-all text-center" onclick="nextStep(2)">
+                                    <span class="block font-bold text-xl mb-2">Oui</span>
+                                    <span class="text-sm text-slate-500">(STL, OBJ, STEP)</span>
+                                </button>
+                                <button class="p-8 rounded-2xl border-2 border-tech-100 hover:border-tech-600 hover:bg-tech-50 transition-all text-center" onclick="nextStep(2)">
+                                    <span class="block font-bold text-xl mb-2">Non</span>
+                                    <span class="text-sm text-slate-500">Besoin de modélisation</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="quiz-step hidden" data-step="3">
+                             <div class="text-center">
+                                 <h3 class="text-3xl font-serif mb-4 text-slate-900">Parfait !</h3>
+                                 <p class="text-slate-600 mb-8">Nous avons les informations nécessaires. Contactez-nous pour envoyer vos fichiers.</p>
+                                 <a href="#contact" class="px-8 py-3 bg-tech-600 text-white rounded-full font-bold hover:bg-tech-950 transition-colors">Finaliser ma demande</a>
+                             </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="villes" class="py-24 bg-white reveal">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-4xl font-serif mb-12 text-center text-slate-900">Nos Secteurs en Vendée</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                {% for city in cities %}
+                <a href="{{ city.slug }}.html" class="group p-6 rounded-xl border border-slate-200 bg-tech-50 hover:bg-white hover:border-tech-600 hover:shadow-xl transition-all">
+                    <h4 class="text-lg font-bold text-slate-900 group-hover:text-tech-600 mb-2">Impression 3D {{ city.ville }}</h4>
+                    <p class="text-sm text-slate-500 uppercase tracking-widest font-bold">{{ city.code_postal }}</p>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-tech-950 text-slate-400 py-12 text-center border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-6">
+            <span class="font-serif text-2xl font-bold text-white block mb-4">VENDÉE<span class="text-tech-600">3D</span></span>
+            <p>&copy; 2026 Vendée 3D Print</p>
+        </div>
+    </footer>
+    <script>
+        const burgerBtn = document.getElementById('burger-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        burgerBtn.addEventListener('click', () => {
+            burgerBtn.classList.toggle('open');
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+        });
+
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                burgerBtn.classList.remove('open');
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+            });
+        });
+    </script>
+    <script>
+        // Reveal animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Quiz Logic Simple
+        function nextStep(current) {
+            const steps = document.querySelectorAll('.quiz-step');
+            // Hide current
+            steps[current - 1].classList.add('hidden');
+            steps[current - 1].classList.remove('active');
+            
+            // Show next
+            if(steps[current]) {
+                steps[current].classList.remove('hidden');
+                steps[current].classList.add('active');
+            }
+            
+            // Update Progress
+            const progress = ((current + 1) / 3) * 100; // Assuming 3 steps total logic
+            document.getElementById('progressBar').style.width = progress + '%';
+            document.getElementById('progressText').innerText = `Étape ${current + 1}/3`;
+            document.getElementById('percentText').innerText = Math.round(progress) + '%';
+        }
+    </script>
+</body>
+</html>

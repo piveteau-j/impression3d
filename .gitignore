@@ -1,0 +1,52 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.*                            # garde .env.example si nécessaire
+
+# Composer / PHP
+/vendor
+/.phpunit.result.cache
+.php_cs.cache
+
+# Node
+/node_modules
+/npm-debug.log*
+/yarn-error.log*
+/pnpm-debug.log*
+/public
+composer.lock
+package-lock.json
+
+# Build / caches / logs
+/storage/*.key
+/storage/*.log
+/storage/debugbar
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/testing/*
+/storage/logs/*
+/public/storage
+/.sass-cache
+/.cache
+/coverage
+/build
+
+# IDEs / editors
+/.idea
+/.vscode
+*.sublime-project
+*.sublime-workspace
+
+# Misc
+*.log
+*.tmp
+*.swp
+*.bak
+
+# Laravel Homestead / Vagrant
+Homestead.yaml
+Homestead.json
+/.vagrant

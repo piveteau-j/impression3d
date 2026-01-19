@@ -1,0 +1,19 @@
+{
+    "name": "extension-cils/generator",
+    "description": "Générateur de pages statiques pour extension de cils par ville",
+    "type": "project",
+    "require": {
+        "php": ">=7.4",
+        "twig/twig": "^3.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "ExtensionCils\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Extension Cils Chantonnay"
+        }
+    ]
+}
