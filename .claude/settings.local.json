@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:github.com)",
+      "Bash(where:*)",
+      "Bash(php /c/laragon/bin/composer/composer.phar:*)",
+      "Bash(COMPOSER_DISABLE_TLS=1 php /c/laragon/bin/composer/composer.phar dump-autoload:*)",
+      "Skill(superpowers:brainstorming)",
+      "Bash(dir /b \"C:\\\\laragon\\\\www\\\\impression-3d\")",
+      "Bash(findstr:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(curl:*)",
+      "Bash(npm install)",
+      "Bash(npm run build:*)"
+    ]
+  }
+}
