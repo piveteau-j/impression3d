@@ -3,42 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Impression 3D à {{ ville }} - {{ code_postal }}</title>
-    <meta name="description" content="{{ texte_seo|striptags|slice(0, 160) }}">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        tech: { 50: '#F8FAFC', 600: '#2563EB', 950: '#020617' },
-                        gold: { 400: '#D4AF37', 500: '#B8860B' }
-                    },
-                    fontFamily: { serif: ['"Playfair Display"', 'serif'], sans: ['"Lato"', 'sans-serif'] },
-                    animation: {
-                        'marquee': 'marquee 25s linear infinite',
-                    },
-                    keyframes: {
-                        marquee: {
-                            '0%': { transform: 'translateX(0%)' },
-                            '100%': { transform: 'translateX(-50%)' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
-        .reveal.active { opacity: 1; transform: translateY(0); }
-        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out, opacity 0.4s ease-out; opacity: 0; }
-        .faq-item.active .faq-answer { max-height: 500px; opacity: 1; padding-top: 1rem; }
-        .faq-item.active .faq-icon { transform: rotate(180deg); }
-        .quiz-step { display: none; }
-        .quiz-step.active { display: block; animation: fadeIn 0.5s ease-out; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-    </style>
+
+    <!-- Primary Meta -->
+    <title>{{ page_title }}</title>
+    <meta name="description" content="{{ meta_description }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ page_title }}">
+    <meta property="og:description" content="{{ meta_description }}">
+    <meta property="og:image" content="{{ site.url }}/assets/images/{{ image }}">
+    <meta property="og:url" content="{{ canonical_url }}">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Vendée 3D">
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ page_title }}">
+    <meta name="twitter:description" content="{{ meta_description }}">
+    <meta name="twitter:image" content="{{ site.url }}/assets/images/{{ image }}">
+
+    <!-- Geo Tags (SEO local) -->
+    <meta name="geo.region" content="FR-85">
+    <meta name="geo.placename" content="{{ ville }}">
+
+    <!-- Preload critical assets -->
+    <link rel="preload" href="{{ assets_path }}fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ assets_path }}fonts/playfair-display-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ assets_path }}images/{{ image }}" as="image">
+
+    <!-- CSS local -->
+    <link rel="stylesheet" href="{{ assets_path }}css/styles.min.css">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">{{ schema_local_business|raw }}</script>
+    <script type="application/ld+json">{{ schema_service|raw }}</script>
+    <script type="application/ld+json">{{ schema_faq|raw }}</script>
 </head>
 <body class="bg-white font-sans text-slate-900 overflow-x-hidden min-w-[100vw]">
 <nav class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md shadow-sm h-20 transform-gpu will-change-transform">
@@ -47,7 +48,7 @@
         <a href="index.html" class="font-serif text-2xl font-bold text-slate-900">
             VENDÉE<span class="text-tech-600">3D</span>
         </a>
-        
+
         <!-- Menu Desktop -->
         <div class="hidden lg:flex items-center gap-8">
             <a href="#prestations" class="text-sm font-medium tracking-wide hover:text-tech-600 transition-colors">Prestations</a>
@@ -58,7 +59,7 @@
                 Prendre RDV
             </a>
         </div>
-        
+
         <!-- Burger Mobile -->
         <button id="burger-btn" class="lg:hidden flex flex-col justify-center items-center w-10 h-10 gap-1.5 group z-50">
             <span class="block w-6 h-0.5 bg-slate-900 transition-all duration-300 origin-center group-[.open]:rotate-45 group-[.open]:translate-y-2"></span>
@@ -66,8 +67,8 @@
             <span class="block w-6 h-0.5 bg-slate-900 transition-all duration-300 origin-center group-[.open]:-rotate-45 group-[.open]:-translate-y-2"></span>
         </button>
     </div>
-    
-    <!-- Menu Mobile - IMPORTANT: absolute et top-20 -->
+
+    <!-- Menu Mobile -->
     <div id="mobile-menu" class="lg:hidden hidden absolute top-20 left-0 right-0 flex-col bg-white border-t border-slate-200 shadow-lg">
         <a href="#prestations" class="px-6 py-4 text-sm font-medium tracking-wide hover:bg-tech-50 hover:text-tech-600 transition-colors border-b border-slate-100">Prestations</a>
         <a href="#quiz" class="px-6 py-4 text-sm font-medium tracking-wide hover:bg-tech-50 hover:text-tech-600 transition-colors border-b border-slate-100">Diagnostic</a>
@@ -81,22 +82,19 @@
     </div>
 </nav>
 
-
-
     <header class="pt-40 pb-24 bg-tech-950 text-white px-6 relative overflow-hidden">
         <!-- Image de fond -->
         <div class="absolute inset-0 z-0">
-            <img src="{{ assets_path }}images/{{ image }}" alt="Impression 3D {{ ville }}" class="w-full h-full object-cover opacity-20">
+            <img src="{{ assets_path }}images/{{ image }}" alt="Impression 3D {{ ville }}" class="w-full h-full object-cover opacity-20" width="1200" height="800" fetchpriority="high">
             <div class="absolute inset-0 bg-gradient-to-b from-tech-950/80 to-tech-950"></div>
         </div>
-        
+
         <div class="max-w-5xl mx-auto relative z-10">
             <span class="text-tech-600 font-bold tracking-widest uppercase text-sm block mb-4 italic">Expertise Locale {{ code_postal }}</span>
             <h1 class="text-5xl md:text-7xl font-serif leading-tight">Impression 3D à <span class="italic">{{ ville }}</span></h1>
             <p class="text-xl text-slate-300 mt-8 max-w-3xl leading-relaxed">{{ texte_intro }}</p>
         </div>
     </header>
-
 
     <section class="py-20 bg-white reveal">
         <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-8">
@@ -126,7 +124,7 @@
             </div>
             <div class="prose prose-lg text-slate-600">
                 <div class="leading-relaxed">
-                    {{ contenu_section|raw }}
+                    {{ contenu_section|striptags('<p><br><strong><em><ul><li><ol><h3><h4>')|raw }}
                 </div>
             </div>
         </div>
@@ -135,7 +133,7 @@
     <section class="py-20 bg-slate-50 reveal">
         <div class="max-w-4xl mx-auto px-6">
             <div class="prose prose-lg max-w-none text-slate-600 leading-relaxed">
-                {{ texte_seo|raw }}
+                {{ texte_seo|striptags('<p><br><strong><em><ul><li><ol><h2><h3><h4>')|raw }}
             </div>
         </div>
     </section>
@@ -153,10 +151,10 @@
                     Nos techniciens analysent vos fichiers STL ou STEP pour optimiser les supports et le remplissage, garantissant ainsi une solidité structurelle maximale.
                 </p>
             </div>
-            
+
             <div class="relative">
                 <div class="aspect-[4/5] rounded-[2rem] overflow-hidden shadow-2xl relative z-10 border border-slate-100">
-                    <img src="https://images.unsplash.com/photo-1633533412150-13f636ca77fe?auto=format&fit=crop&w=800&q=80" alt="Impression 3D Précision" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                    <img src="{{ assets_path }}images/services/resine.jpg" alt="Impression 3D Précision {{ ville }}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" width="800" height="1000" loading="lazy" decoding="async">
                 </div>
                 <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-tech-50 rounded-full -z-0"></div>
             </div>
@@ -167,7 +165,7 @@
         <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
             <div class="relative order-2 md:order-1">
                 <div class="aspect-[4/5] rounded-[2rem] overflow-hidden shadow-2xl relative z-10 border border-slate-100">
-                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80" alt="Conception 3D" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                    <img src="{{ assets_path }}images/services/modelisation.jpg" alt="Conception et modélisation 3D {{ ville }}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" width="800" height="1000" loading="lazy" decoding="async">
                 </div>
                 <div class="absolute top-10 -right-10 w-24 h-24 border-2 border-tech-600 rounded-full -z-0 opacity-20"></div>
             </div>
@@ -202,7 +200,7 @@
                 <div id="quiz-2" class="quiz-step">
                     <h3 class="text-2xl font-serif mb-6">Analyse de vos besoins à {{ ville }}...</h3>
                     <p class="mb-8 text-slate-600">Basé sur vos réponses, nous recommandons une impression en <strong>PETG Haute Précision</strong> pour un équilibre parfait entre esthétique et robustesse.</p>
-                    <a href="mailto:contact@vendee3d.fr" class="inline-block bg-tech-600 text-white px-8 py-4 rounded-full font-bold hover:bg-tech-700 transition-all">Demander un devis gratuit</a>
+                    <a href="mailto:{{ site.email }}" class="inline-block bg-tech-600 text-white px-8 py-4 rounded-full font-bold hover:bg-tech-700 transition-all">Demander un devis gratuit</a>
                 </div>
             </div>
         </div>
@@ -213,11 +211,11 @@
             <h2 class="text-4xl md:text-5xl font-serif text-slate-900 mb-4">Nos Services 3D</h2>
             <div class="w-24 h-1 bg-tech-600 mx-auto rounded-full"></div>
         </div>
-        
+
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             <div class="group bg-white rounded-[2rem] overflow-hidden border border-slate-200 hover:shadow-xl transition-all duration-500 hover:-translate-y-2">
                 <div class="h-64 bg-slate-200 relative overflow-hidden">
-                    <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80" alt="Impression FDM" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <img src="{{ assets_path }}images/services/fdm.jpg" alt="Impression FDM {{ ville }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" width="800" height="600" loading="lazy" decoding="async">
                     <div class="absolute inset-0 bg-black/10 group-hover:bg-black/30 transition-colors duration-500"></div>
                 </div>
                 <div class="p-8 relative">
@@ -235,7 +233,7 @@
 
             <div class="group bg-white rounded-[2rem] overflow-hidden border border-slate-200 hover:shadow-xl transition-all duration-500 hover:-translate-y-2">
                 <div class="h-64 bg-slate-200 relative overflow-hidden">
-                    <img src="https://images.unsplash.com/photo-1633533412150-13f636ca77fe?auto=format&fit=crop&w=800&q=80" alt="Impression Résine SLA" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <img src="{{ assets_path }}images/services/resine.jpg" alt="Impression Résine SLA {{ ville }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" width="800" height="600" loading="lazy" decoding="async">
                     <div class="absolute inset-0 bg-black/10 group-hover:bg-black/30 transition-colors duration-500"></div>
                 </div>
                 <div class="p-8 relative">
@@ -245,7 +243,7 @@
                     <h3 class="text-2xl font-serif mb-3">Résine (SLA/LCD)</h3>
                     <p class="text-slate-500 mb-6">Précision micrométrique pour figurines, bijoux ou pièces nécessitant un niveau de détail extrême et une surface lisse.</p>
                     <a href="#contact" class="inline-flex items-center text-slate-900 font-bold hover:text-tech-600 transition-colors">
-                        Devis gratuit 
+                        Devis gratuit
                         <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
                     </a>
                 </div>
@@ -253,7 +251,7 @@
 
             <div class="group bg-white rounded-[2rem] overflow-hidden border border-slate-200 hover:shadow-xl transition-all duration-500 hover:-translate-y-2">
                 <div class="h-64 bg-slate-200 relative overflow-hidden">
-                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80" alt="Modélisation 3D" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <img src="{{ assets_path }}images/services/modelisation.jpg" alt="Modélisation 3D {{ ville }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" width="800" height="600" loading="lazy" decoding="async">
                     <div class="absolute inset-0 bg-black/10 group-hover:bg-black/30 transition-colors duration-500"></div>
                 </div>
                 <div class="p-8 relative">
@@ -263,7 +261,7 @@
                     <h3 class="text-2xl font-serif mb-3">Modélisation & CAO</h3>
                     <p class="text-slate-500 mb-6">Vous avez une idée ou une pièce cassée ? Nous créons le fichier 3D numérique prêt pour la production.</p>
                     <a href="#contact" class="inline-flex items-center text-slate-900 font-bold hover:text-tech-600 transition-colors">
-                        Parler d'un projet 
+                        Parler d'un projet
                         <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
                     </a>
                 </div>
@@ -312,13 +310,13 @@
 
     <section class="py-32 bg-tech-950 text-white relative overflow-hidden reveal">
         <div class="absolute top-0 right-0 w-1/2 h-full bg-slate-900 skew-x-12 transform origin-top-right"></div>
-        
+
         <div class="relative z-10 mb-12 text-center px-6">
             <h2 class="text-3xl md:text-4xl font-serif mb-4">Ils impriment avec nous à {{ ville }}</h2>
             <div class="w-16 h-1 bg-tech-600 mx-auto rounded-full"></div>
         </div>
 
-        <div class="flex animate-marquee-reverse whitespace-nowrap gap-6 hover:[animation-play-state:paused] mb-6">
+        <div class="flex animate-marquee whitespace-nowrap gap-6 mb-6">
             {% for i in 0..1 %}
                 {% for city_review in cities %}
                     {% if city_review.avis_texte %}
@@ -394,7 +392,7 @@
 
     <section class="bg-tech-950 flex flex-col items-center justify-center py-24 relative overflow-hidden reveal">
         <div class="absolute inset-0 bg-gradient-to-b from-tech-950 to-slate-950 z-[1]"></div>
-        
+
         <div class="relative z-10 text-center px-6 mb-12 max-w-4xl mx-auto">
             <span class="text-tech-600 font-bold tracking-widest uppercase text-sm mb-4 block">Processus de Fabrication</span>
             <h2 class="text-3xl md:text-4xl font-serif text-white mb-4">Votre projet 3D à {{ ville }} étape par étape</h2>
@@ -406,7 +404,7 @@
 
         <div class="w-full flex items-center justify-center px-4 relative z-[2]">
             <div class="bg-white p-3 md:p-4 rounded-[2rem] shadow-2xl max-w-4xl mx-auto transform hover:scale-[1.01] transition-transform duration-500 border border-slate-200">
-                <img src="{{ assets_path }}images/process-3d.png" alt="Étapes de fabrication impression 3D Vendée" class="w-full h-auto max-h-[500px] object-contain rounded-2xl">
+                <img src="{{ assets_path }}images/process-3d.png" alt="Étapes de fabrication impression 3D Vendée" class="w-full h-auto max-h-[500px] object-contain rounded-2xl" width="1200" height="500" loading="lazy" decoding="async">
             </div>
         </div>
     </section>
@@ -452,19 +450,20 @@
                 </div>
             </div>
             <div class="rounded-[2rem] overflow-hidden shadow-2xl h-[400px] border border-slate-200">
-                <iframe 
-                    src="https://www.google.com/maps?q={{ ville }},{{ code_postal }},France&output=embed" 
-                    width="100%" 
-                    height="100%" 
-                    style="border:0;" 
-                    allowfullscreen="" 
-                    loading="lazy">
+                <iframe
+                    src="https://www.google.com/maps?q={{ ville }},{{ code_postal }},France&output=embed"
+                    width="100%"
+                    height="100%"
+                    style="border:0;"
+                    allowfullscreen=""
+                    loading="lazy"
+                    title="Carte {{ ville }}">
                 </iframe>
             </div>
         </div>
     </section>
 
-<section class="py-16 bg-slate-50 border-b border-slate-200">
+    <section class="py-16 bg-slate-50 border-b border-slate-200">
         <div class="max-w-4xl mx-auto px-6 text-center">
              <div class="flex items-center justify-center gap-3 mb-4 text-slate-800">
                 <svg class="w-6 h-6 text-tech-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
@@ -493,10 +492,11 @@
     <footer class="bg-tech-950 text-slate-500 py-12 text-center text-sm">
         <p>&copy; 2026 Vendée 3D - Service Impression 3D {{ ville }}</p>
     </footer>
-        <script>
+
+    <script>
         const burgerBtn = document.getElementById('burger-btn');
         const mobileMenu = document.getElementById('mobile-menu');
-        
+
         burgerBtn.addEventListener('click', () => {
             burgerBtn.classList.toggle('open');
             mobileMenu.classList.toggle('hidden');

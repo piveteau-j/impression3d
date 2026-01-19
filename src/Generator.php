@@ -1,12 +1,12 @@
 <?php
 
-namespace ExtensionCils;
+namespace Impression3D;
 
 use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
 
 /**
- * Générateur de pages statiques pour extension de cils
+ * Générateur de pages statiques pour impression 3D
  */
 class Generator
 {
@@ -203,29 +203,33 @@ class Generator
     {
         try {
             $isMainCity = strtolower($city['ville']) === 'chantonnay';
-            
+            $canonicalUrl = $this->config['site']['url'] . '/' . $city['slug'] . '.html';
+
             $data = array_merge($city, [
                 'site' => $this->config['site'],
                 'seo' => $this->config['seo'],
                 'cities' => $this->cities,
                 'is_main_city' => $isMainCity,
-                'page_title' => "Extension de Cils {$city['ville']}",
+                'page_title' => "Impression 3D à {$city['ville']} ({$city['code_postal']}) | Vendée 3D",
                 'meta_description' => $this->generateMetaDescription($city),
-                'canonical_url' => $this->config['site']['url'] . '/' . $city['slug'] . '.html',
+                'canonical_url' => $canonicalUrl,
                 'assets_path' => 'assets/',
+                'schema_local_business' => $this->generateSchemaLocalBusiness(),
+                'schema_service' => $this->generateSchemaService($city),
+                'schema_faq' => $this->generateSchemaFAQ($city),
             ]);
-            
+
             $html = $this->twig->render('ville.twig', $data);
-            
+
             $outputPath = $this->config['paths']['public'] . '/' . $city['slug'] . '.html';
-            
+
             if (file_put_contents($outputPath, $html) === false) {
                 $this->addError("Impossible d'écrire le fichier : {$outputPath}");
                 return false;
             }
-            
+
             return true;
-            
+
         } catch (\Exception $e) {
             $this->addError("Erreur lors de la génération de {$city['ville']} : " . $e->getMessage());
             return false;
@@ -246,39 +250,42 @@ class Generator
                     break;
                 }
             }
-            
+
             if (!$mainCity) {
                 // Si Chantonnay n'est pas dans le CSV, utiliser la première ville
                 $mainCity = $this->cities[0] ?? null;
             }
-            
+
             if (!$mainCity) {
                 $this->addError("Aucune ville trouvée pour la page d'accueil");
                 return false;
             }
-            
+
             $data = [
                 'site' => $this->config['site'],
                 'seo' => $this->config['seo'],
                 'main_city' => $mainCity,
                 'cities' => $this->cities,
-                'page_title' => "Extension de Cils " . $mainCity['ville'],
+                'page_title' => "Impression 3D Vendée | Prototypage & Fabrication 3D à {$mainCity['ville']}",
                 'meta_description' => $this->generateMetaDescription($mainCity),
                 'canonical_url' => $this->config['site']['url'],
                 'assets_path' => 'assets/',
+                'schema_local_business' => $this->generateSchemaLocalBusiness(),
+                'schema_service' => $this->generateSchemaService($mainCity),
+                'schema_faq' => $this->generateSchemaFAQ($mainCity),
             ];
-            
+
             $html = $this->twig->render('index.twig', $data);
-            
+
             $outputPath = $this->config['paths']['public'] . '/index.html';
-            
+
             if (file_put_contents($outputPath, $html) === false) {
                 $this->addError("Impossible d'écrire le fichier : {$outputPath}");
                 return false;
             }
-            
+
             return true;
-            
+
         } catch (\Exception $e) {
             $this->addError("Erreur lors de la génération de la page d'accueil : " . $e->getMessage());
             return false;
@@ -324,10 +331,92 @@ class Generator
      */
     private function generateMetaDescription(array $city): string
     {
-        return "Salon d'extension de cils à Chantonnay intervenant à {$city['ville']} ({$city['code_postal']}, {$city['departement']}). " .
-               "Pose professionnelle, volume russe, rehaussement de cils. Déplacement possible en Vendée.";
+        return "Service d'impression 3D à {$city['ville']} ({$city['code_postal']}, {$city['departement']}). " .
+               "Prototypage rapide, pièces sur mesure, modélisation CAO. Devis gratuit sous 24h en Vendée.";
     }
-    
+
+    /**
+     * Génère le JSON-LD LocalBusiness
+     */
+    private function generateSchemaLocalBusiness(): string
+    {
+        $schema = [
+            '@context' => 'https://schema.org',
+            '@type' => 'LocalBusiness',
+            '@id' => $this->config['site']['url'] . '/#business',
+            'name' => 'Vendée 3D',
+            'description' => $this->config['site']['description'],
+            'url' => $this->config['site']['url'],
+            'telephone' => $this->config['site']['phone'],
+            'email' => $this->config['site']['email'],
+            'address' => [
+                '@type' => 'PostalAddress',
+                'addressLocality' => $this->config['site']['address'],
+                'postalCode' => $this->config['site']['postal_code'],
+                'addressRegion' => 'Vendée',
+                'addressCountry' => 'FR'
+            ],
+            'areaServed' => array_map(fn($city) => [
+                '@type' => 'City',
+                'name' => $city['ville']
+            ], $this->cities),
+            'priceRange' => '€€'
+        ];
+
+        return json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+    }
+
+    /**
+     * Génère le JSON-LD Service pour une ville
+     */
+    private function generateSchemaService(array $city): string
+    {
+        $schema = [
+            '@context' => 'https://schema.org',
+            '@type' => 'Service',
+            'name' => "Impression 3D à {$city['ville']}",
+            'description' => $this->generateMetaDescription($city),
+            'provider' => ['@id' => $this->config['site']['url'] . '/#business'],
+            'areaServed' => [
+                '@type' => 'City',
+                'name' => $city['ville'],
+                'postalCode' => $city['code_postal']
+            ],
+            'serviceType' => '3D Printing Service'
+        ];
+
+        return json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+    }
+
+    /**
+     * Génère le JSON-LD FAQPage pour une ville
+     */
+    private function generateSchemaFAQ(array $city): string
+    {
+        $questions = [];
+
+        for ($i = 1; $i <= 3; $i++) {
+            if (!empty($city["faq_question_{$i}"])) {
+                $questions[] = [
+                    '@type' => 'Question',
+                    'name' => $city["faq_question_{$i}"],
+                    'acceptedAnswer' => [
+                        '@type' => 'Answer',
+                        'text' => $city["faq_reponse_{$i}"]
+                    ]
+                ];
+            }
+        }
+
+        $schema = [
+            '@context' => 'https://schema.org',
+            '@type' => 'FAQPage',
+            'mainEntity' => $questions
+        ];
+
+        return json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+    }
+
     /**
      * Ajoute une erreur au log
      */

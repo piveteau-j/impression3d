@@ -1,6 +1,6 @@
 {
-    "name": "extension-cils/generator",
-    "description": "Générateur de pages statiques pour extension de cils par ville",
+    "name": "vendee3d/generator",
+    "description": "Générateur de pages statiques pour impression 3D par ville",
     "type": "project",
     "require": {
         "php": ">=7.4",
@@ -8,12 +8,12 @@
     },
     "autoload": {
         "psr-4": {
-            "ExtensionCils\\": "src/"
+            "Impression3D\\": "src/"
         }
     },
     "authors": [
         {
-            "name": "Extension Cils Chantonnay"
+            "name": "Vendée 3D"
         }
     ]
 }

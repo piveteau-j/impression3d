@@ -1,7 +1,13 @@
 {
+  "name": "vendee3d-generator",
+  "version": "1.0.0",
+  "description": "Générateur de pages statiques pour Vendée 3D",
+  "scripts": {
+    "build:css": "npx tailwindcss -i ./assets/css/styles.css -o ./public/assets/css/styles.min.css --minify",
+    "build": "npm run build:css && php generate.php",
+    "watch:css": "npx tailwindcss -i ./assets/css/styles.css -o ./public/assets/css/styles.min.css --watch"
+  },
   "devDependencies": {
-    "init": "^0.1.2",
-    "npx": "^10.2.2",
-    "tailwindcss": "^4.1.18"
+    "tailwindcss": "^3.4.0"
   }
 }

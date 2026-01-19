@@ -2,7 +2,7 @@
 
 require_once __DIR__ . '/vendor/autoload.php';
 
-use ExtensionCils\Generator;
+use Impression3D\Generator;
 
 // Charger la configuration
 $config = require __DIR__ . '/config/config.php';
@@ -10,7 +10,7 @@ $config = require __DIR__ . '/config/config.php';
 // Affichage du header
 echo "\n";
 echo "========================================\n";
-echo "  Générateur de Pages Extension de Cils\n";
+echo "  Générateur de Pages Impression 3D\n";
 echo "========================================\n";
 echo "\n";
 
